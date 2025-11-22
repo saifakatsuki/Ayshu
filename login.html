@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login — Aysha</title>
+  <link rel="stylesheet" href="auth.css" />
+</head>
+<body class="auth-body">
+
+  <div class="auth-box">
+    <h1>Welcome Back</h1>
+
+    <input id="li_username" type="text" placeholder="Username" autocomplete="username" />
+    <input id="li_password" type="password" placeholder="Password" autocomplete="current-password" />
+
+    <button id="loginBtn">Login</button>
+
+    <p>Don't have an account? <a href="signup.html">Signup</a></p>
+  </div>
+
+<script>
+document.getElementById('loginBtn').addEventListener('click', () => {
+  const u = document.getElementById('li_username').value.trim();
+  const p = document.getElementById('li_password').value.trim();
+
+  const savedU = localStorage.getItem('siteUser');
+  const savedP = localStorage.getItem('sitePass');
+
+  if (!savedU || !savedP) {
+    alert('No account found. Please signup first.');
+    return;
+  }
+
+  if (u === savedU && p === savedP) {
+    localStorage.setItem('loggedIn', 'true');
+    // optionally store current user
+    localStorage.setItem('currentUser', u);
+    window.location.href = 'index.html';
+  } else {
+    alert('Incorrect username or password.');
+  }
+});
+</script>
+</body>
+</html>

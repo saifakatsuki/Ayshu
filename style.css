@@ -1,0 +1,187 @@
+/* ===================== BASE + THEME VARIABLES ===================== */
+:root{
+  --bg-dark:#0a0a0f;
+  --card-bg: rgba(255,170,220,0.08);
+  --accent1:#ff7ac6;
+  --accent2:#ffa4f0;
+  --accent3:#ff9bd3;
+  --muted:#b8a6b8;
+  --glass-border: rgba(255,150,200,0.18);
+  --text: #fff;
+  --shadow: 0 8px 40px rgba(255,120,180,0.12);
+}
+
+body.theme-dark { background: var(--bg-dark); color:var(--text); }
+body.theme-pink { background: linear-gradient(180deg, #1b021f 0%, #20021c 100%); color:var(--text); }
+
+/* ====== NAV ====== */
+.nav{
+  position: fixed; top:12px; left:0; right:0;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:0 16px; z-index:2000; pointer-events:auto;
+}
+.logo{ font-weight:700; letter-spacing:1px; font-size:1.1rem; color:var(--accent1); }
+.icon-btn{ background:transparent; border:none; color:var(--text); font-size:1.2rem; cursor:pointer; margin-left:8px; }
+.icon-btn.hamburger{ width:44px; height:44px; display:flex; align-items:center; justify-content:center; }
+.icon-btn.hamburger span{ display:block; height:2px; width:18px; background:var(--text); margin:3px 0; transition:0.25s; }
+
+/* mobile menu */
+.mobile-menu{ position:fixed; top:60px; right:14px; background:rgba(10,10,15,0.92); border-radius:12px; padding:10px; display:flex; flex-direction:column; gap:8px; box-shadow:var(--shadow); }
+.mobile-menu a{ color:var(--text); text-decoration:none; font-weight:600; padding:6px 10px; border-radius:6px; }
+.hidden{ display:none; }
+
+/* ====== BACKGROUND CANVAS ====== */
+#bgCanvas{ position:fixed; inset:0; z-index:-1; }
+
+/* ====== HEADER / PROFILE CARD ====== */
+header{ text-align:center; padding:100px 16px 30px; position:relative; z-index:50; }
+
+.profile-card{
+  width:360px; max-width:92%; margin:auto; padding:38px 26px; border-radius:28px;
+  background:var(--card-bg); backdrop-filter: blur(12px); border:1px solid var(--glass-border);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6), 0 4px 30px rgba(255,90,160,0.08);
+  position:relative; overflow:visible;
+}
+
+/* moon halo */
+.moon-halo{
+  position:absolute; top:-68px; left:50%; transform:translateX(-50%);
+  width:300px; height:300px; border-radius:50%; filter:blur(32px);
+  background: radial-gradient(circle at 30% 30%, rgba(255,160,200,0.95), rgba(130,60,200,0.18) 50%, transparent 60%);
+  opacity:0.95; animation: halo 6s ease-in-out infinite;
+}
+
+/* snow layer */.s
+/* Snow layer container */
+/* Make the snow layer cover the entire screen */
+#snowLayer {
+    position: fixed;       /* stays on the whole screen */
+    top: 0;
+    left: 0;
+    width: 100vw;          /* full width */
+    height: 100vh;         /* full height */
+    pointer-events: none;  /* snow won't block clicks */
+    overflow: hidden;      /* hide extra flakes */
+    z-index: 999999;       /* very high so snow is visible */
+}
+
+/* Snowflake design */
+.snow {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.9;
+    animation: fall linear infinite;
+}
+
+/* Falling animation */
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* profile image box */
+.profile-image-box{
+  width:160px; height:160px; margin:6px auto 14px; border-radius:50%; overflow:hidden; position:relative;
+  border:4px solid rgba(255,255,255,0.06); box-shadow: 0 10px 30px rgba(255,95,160,0.18);
+}
+.profile-image{ width:100%; height:100%; object-fit:cover; display:block; transform-origin:center center; animation: breathe 4s ease-in-out infinite; }
+
+.neon-ring{ position:absolute; inset:auto; width:220px; height:220px; left:50%; top:-40px; transform:translateX(-50%); border-radius:50%;
+  border:3px solid transparent; border-top-color: var(--accent1); border-right-color: var(--accent2); border-bottom-color:transparent; filter:drop-shadow(0 0 20px rgba(255,120,180,0.2)); animation: rotateRing 8s linear infinite; pointer-events:none; z-index:0; }
+.orbit-heart{ position:absolute; font-size:1.6rem; z-index:3; pointer-events:none; }
+.orbit-a{ left:calc(50% + 86px); top: 20px; animation: orbitA 7s linear infinite; }
+.orbit-b{ left:calc(50% - 120px); top: 20px; animation: orbitB 9s linear infinite; }
+
+.name{ font-size:2.4rem; margin-top:10px; background:linear-gradient(90deg,var(--accent1),var(--accent2)); -webkit-background-clip:text; color:transparent; animation: nameShine 4s linear infinite; letter-spacing:1px; }
+.heartbeat-wrapper{ width:200px; margin:8px auto 0; position:relative; display:flex; align-items:center; justify-content:center; gap:8px; }
+.heartbeat{ width:200px; height:38px; }
+.hb-heart{ position:absolute; right:-8px; top:-6px; transform-origin:center; animation: heartBeat 1s ease-in-out infinite 0.5s; font-size:1.3rem; }
+
+.desc{ color:var(--muted); margin-top:8px; font-size:0.98rem; opacity:0.95; }
+.social-icons{ margin-top:14px; display:flex; justify-content:center; gap:12px; align-items:center; }
+.social-icons img{ width:40px; height:40px; object-fit:cover; border-radius:8px; filter:drop-shadow(0 6px 16px rgba(255,100,160,0.08)); transition: transform .28s, filter .28s; }
+.social-icons img:hover{ transform:translateY(-6px) scale(1.08); filter:brightness(1.15) drop-shadow(0 12px 28px rgba(255,90,160,0.18)); }
+
+.butterfly-layer{ position:absolute; inset:0; pointer-events:none; z-index:5; }
+
+/* ===== MUSIC SECTION ===== */
+.music-section{ padding:56px 18px; display:flex; justify-content:center; align-items:center; background:linear-gradient(180deg, rgba(255,100,170,0.02), rgba(30,10,30,0.02)); }
+.music-card{ width:800px; height: 200px; max-width:94%; padding:18px 20px; border-radius:14px; background: rgba(10,6,12,0.45); border:1px solid rgba(255,160,200,0.04); box-shadow:var(--shadow); text-align:center; }
+.audio-controls{ display:flex; flex-direction:column; gap:12px; align-items:center; }
+audio{ width:100%; max-width:640px; outline:none; }
+
+.visualizer-wrap{ width:100%; display:flex; justify-content:center; }
+#visCanvas{ width:100%; max-width:800px; height:120px; background:transparent; border-radius:8px; }
+
+.music-hint{ color:var(--muted); font-size:0.9rem; margin-top:6px; }
+
+/* ===== GALLERY (grid layout) ===== */
+/* ===== GALLERY (3 images per row) ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* exactly 3 columns */
+  gap: 16px; /* space between images */
+}
+
+.grid-item {
+  overflow: hidden;
+  border-radius: 12px;
+  transition: transform 0.4s, filter 0.4s;
+}
+
+.grid-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 12px;
+  transition: transform 0.4s, filter 0.4s;
+}
+
+.grid-item img:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1) drop-shadow(0 10px 25px rgba(255,100,160,0.12));
+}
+
+/* Responsive adjustments */
+@media (max-width:1000px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 columns on medium screens */
+  }
+}
+
+@media (max-width:600px) {
+  .grid {
+    grid-template-columns: 1fr; /* 1 column on small screens */
+  }
+}
+
+
+footer{ padding:36px; text-align:center; color:var(--muted); font-size:0.95rem; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes rotateRing{ from{ transform:translateX(-50%) rotate(0deg);} to{ transform:translateX(-50%) rotate(360deg);} }
+@keyframes breathe{ 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.06);} }
+@keyframes nameShine{ 0%{ background-position:0% } 100%{ background-position:200% } }
+@keyframes halo{ 0%{ transform:translateX(-50%) scale(1); opacity:0.82 } 100%{ transform:translateX(-50%) scale(1.08); opacity:1 } }
+@keyframes heartBeat{ 0%{ transform:scale(1);} 25%{ transform:scale(1.22);} 40%{ transform:scale(0.95);} 100%{ transform:scale(1);} }
+@keyframes orbitA{ from{ transform: rotate(0) translateX(90px) rotate(0);} to{ transform: rotate(360deg) translateX(90px) rotate(-360deg);} }
+@keyframes orbitB{ from{ transform: rotate(0) translateX(110px) rotate(0);} to{ transform: rotate(360deg) translateX(110px) rotate(-360deg);} }
+@keyframes fall{ 0%{ transform: translateY(-20px) rotate(0deg); opacity:0.8; } 100%{ transform: translateY(110vh) rotate(360deg); opacity:0; } }
+
+/* ===== responsive ===== */
+@media (max-width:1000px){ .grid{ column-count:2; } .music-card{ padding:14px; } }
+@media (max-width:600px){
+  .grid{ column-count:1; }
+  header{ padding:60px 14px 10px; }
+  .profile-card{ width:92%; padding:22px; border-radius:20px; }
+  .moon-halo{ width:220px; height:220px; top:-54px; }
+  .name{ font-size:1.9rem; }
+  .hb-heart{ display:none; }
+  .nav{ padding:8px 12px; }
+  .icon-btn.hamburger{ display:flex; }
+  .mobile-menu{ right:10px; top:52px; }
+}

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aysha</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-dark">
+
+<!-- PROTECTION: redirect to login if not logged in -->
+<script>
+  // run early before main content loads
+  if (localStorage.getItem('loggedIn') !== 'true') {
+    window.location.href = 'login.html';
+  }
+</script>
+
+<!-- Logout button -->
+<button id="logoutBtn" style="position:fixed; bottom:18px; right:18px; z-index:2100; padding:10px 14px; border-radius:12px; background:linear-gradient(90deg,#ff7ac6,#ffa4f0); border:none; color:#081017; font-weight:700; cursor:pointer; box-shadow:0 8px 30px rgba(255,100,160,0.12);">
+  Logout
+</button>
+<div id="snowLayer" class="snow-layer" aria-hidden="true"></div>
+<!-- Mobile Nav -->
+<nav class="nav">
+  <div class="nav-left">
+    <div class="logo">Aysha</div>
+  </div>
+  <div class="nav-right">
+    <button id="themeToggle" class="icon-btn" aria-label="Toggle theme">🌙</button>
+    <button id="menuBtn" class="icon-btn hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div id="mobileMenu" class="mobile-menu">
+    <a href="#profile">Profile</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#music">Music</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- Background Canvas (particles + glow) -->
+<canvas id="bgCanvas"></canvas>
+
+<header id="profile">
+  <div class="profile-card">
+
+    <!-- moon halo -->
+    <div class="moon-halo"></div>
+
+    <!-- snow layer -->
+    
+
+    <!-- profile picture -->
+    <div class="profile-image-box">
+      <img src="prof.jpg" alt="Profile" class="profile-image" />
+      <div class="neon-ring"></div>
+      <div class="orbit-heart orbit-a">💖</div>
+      <div class="orbit-heart orbit-b">💗</div>
+    </div>
+
+    <div id="butterflyLayer" class="butterfly-layer" aria-hidden="true"></div>
+
+    <h1 class="name"> Aysha Khan </h1>
+
+    <div class="heartbeat-wrapper" aria-hidden="true">
+      <svg class="heartbeat" viewBox="0 0 200 40" preserveAspectRatio="none">
+        <path class="hb-path" d="M0,20 L30,20 L40,5 L50,35 L60,20 L100,20 L110,10 L120,20 L200,20" stroke="#ff7ac6" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="hb-heart">💗</div>
+    </div>
+
+    <p class="desc">University Of Information Technology & Science</p>
+    <p class="desc">Department Of CSE</p>
+
+    <p class="desc">Capturing moments • Creating memories • Programming</p>
+
+    <div class="social-icons">
+      <a href="https://www.facebook.com/share/1JzMheHQhF/"><img src="social_15466130.png" alt="social1" /></a>
+      <a href="https://www.instagram.com/i_aysha10"><img src="instagram_2626270.png" alt="social2" /></a>
+    </div>
+  </div>
+</header>
+
+<section id="music" class="music-section">
+  <div class="music-card">
+    <h2 class="section-title">YAD - (A Song I Can’t Stop Playing)</h2>
+
+    <div class="audio-controls">
+      <audio id="audio" controls crossorigin="anonymous" src="VANNA_RAINELLE_-_YAD_ENGLISH_VERSION_(mp3.pm).mp3"></audio>
+      <div class="visualizer-wrap">
+        <canvas id="visCanvas"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="gallery">
+  <h2 class="section-title">My Visual Diary</h2>
+  <div class="grid">
+    <div class="grid-item"><img src="1.jpg" alt=""></div>
+    <div class="grid-item"><img src="2.jpg" alt=""></div>
+    <div class="grid-item"><img src="3.jpg" alt=""></div>
+    <div class="grid-item"><img src="4.jpg" alt=""></div>
+    <div class="grid-item"><img src="5.jpg" alt=""></div>
+    <div class="grid-item"><img src="6.jpg" alt=""></div>
+    <div class="grid-item"><img src="7.jpg" alt=""></div>
+    <div class="grid-item"><img src="8.jpg" alt=""></div>
+    <div class="grid-item"><img src="9.jpg" alt=""></div>
+    <div class="grid-item"><img src="10.jpg" alt=""></div>
+    <div class="grid-item"><img src="11.jpg" alt=""></div>
+    <div class="grid-item"><img src="12.jpg" alt=""></div>
+    <div class="grid-item"><img src="13.jpg" alt=""></div>
+    <div class="grid-item"><img src="14.jpg" alt=""></div>
+    <div class="grid-item"><img src="15.jpg" alt=""></div>
+    <div class="grid-item"><img src="16.jpg" alt=""></div>
+    <div class="grid-item"><img src="17.jpg" alt=""></div>
+    <div class="grid-item"><img src="18.jpg" alt=""></div>
+    <div class="grid-item"><img src="19.jpg" alt=""></div>
+    <div class="grid-item"><img src="20.jpg" alt=""></div>
+    <div class="grid-item"><img src="21.jpg" alt=""></div>
+    <div class="grid-item"><img src="22.jpg" alt=""></div>
+    <div class="grid-item"><img src="23.jpg" alt=""></div>
+    <div class="grid-item"><img src="24.jpg" alt=""></div>
+    <div class="grid-item"><img src="25 (1).jpg" alt=""></div>
+    <div class="grid-item"><img src="25 (1).jpeg" alt=""></div>
+    <div class="grid-item"><img src="25 (2).jpeg" alt=""></div>
+    <div class="grid-item"><img src="25 (4).jpeg" alt=""></div>
+    <div class="grid-item"><img src="25 (5).jpeg" alt=""></div>
+    <div class="grid-item"><img src="25 (6).jpeg" alt=""></div>
+    <div class="grid-item"><img src="25 (8).jpeg" alt=""></div>
+    <div class="grid-item"><img src="25 (9).jpeg" alt=""></div>
+    <div class="grid-item"><img src="25 (10).jpeg" alt=""></div>
+    <div class="grid-item"><img src="25 (12).jpeg" alt=""></div>
+    <div class="grid-item"><img src="25 (13).jpeg" alt=""></div>
+    <div class="grid-item"><img src="25 (14).jpeg" alt=""></div>
+    <div class="grid-item"><img src="25 (16).jpeg" alt=""></div>
+    <div class="grid-item"><img src="25 (18).jpeg" alt=""></div>
+    <div class="grid-item"><img src="25 (20).jpeg" alt=""></div>
+    <div class="grid-item"><img src="25 (22).jpeg" alt=""></div>
+    <div class="grid-item"><img src="25 (23).jpeg" alt=""></div>
+    <div class="grid-item"><img src="25 (24).jpeg" alt=""></div>
+    <div class="grid-item"><img src="25 (29).jpeg" alt=""></div>
+    <div class="grid-item"><img src="25 (30).jpeg" alt=""></div>
+    <div class="grid-item"><img src="25 (31).jpeg" alt=""></div>
+    <div class="grid-item"><img src="25 (32).jpeg" alt=""></div>
+    <div class="grid-item"><img src="25 (3).jpeg" alt=""></div>
+    <div class="grid-item"><img src="25 (15).jpeg" alt=""></div>
+    <div class="grid-item"><img src="25 (25).jpeg" alt=""></div>
+    <div class="grid-item"><img src="25 (26).jpeg" alt=""></div>
+    <div class="grid-item"><img src="25 (7).jpeg" alt=""></div>
+    <div class="grid-item"><img src="25 (17).jpeg" alt=""></div>
+    <div class="grid-item"><img src="25 (19).jpeg" alt=""></div>
+    <div class="grid-item"><img src="25 (21).jpeg" alt=""></div>
+    <div class="grid-item"><img src="25 (27).jpeg" alt=""></div>
+    <div class="grid-item"><img src="25 (28).jpeg" alt=""></div>
+    <div class="grid-item"><img src="25 (11).jpeg" alt=""></div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div>© Aysha — Made with Love 💖</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

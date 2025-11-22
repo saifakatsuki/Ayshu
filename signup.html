@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Signup — Aysha</title>
+  <link rel="stylesheet" href="auth.css" />
+</head>
+<body class="auth-body">
+
+  <div class="auth-box">
+    <h1>Create Account</h1>
+
+    <input id="su_username" type="text" placeholder="Enter Username" autocomplete="username" />
+    <input id="su_password" type="password" placeholder="Enter Password" autocomplete="new-password" />
+    <input id="su_code" type="text" placeholder='Security Code' />
+
+    <button id="signupBtn">Sign Up</button>
+
+    <p>Already have an account? <a href="login.html">Login</a></p>
+  </div>
+
+<script>
+document.getElementById('signupBtn').addEventListener('click', () => {
+  const u = document.getElementById('su_username').value.trim();
+  const p = document.getElementById('su_password').value.trim();
+  const c = document.getElementById('su_code').value.trim();
+
+  if (!u || !p || !c) {
+    alert('Please fill all fields.');
+    return;
+  }
+  if (c !== 'Mehu') {
+    alert('Security code incorrect. Hint: One of your favourite name😁');
+    return;
+  }
+
+  // Save credentials (localStorage - client-side only)
+  localStorage.setItem('siteUser', u);
+  localStorage.setItem('sitePass', p);
+
+  alert('Signup successful. Please login.');
+  window.location.href = 'login.html';
+});
+</script>
+</body>
+</html>
